@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "348562187571",
+    "project_id": "fitfocus-4eb98",
+    "storage_bucket": "fitfocus-4eb98.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:348562187571:android:2fafc35fda964e27f7ca46",
+        "android_client_info": {
+          "package_name": "com.example.fitfocus_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBKSzODkx1SkeNoVTXliFNspZwtmw1DI5c"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -23,9 +23,7 @@ class _AddExercicioScreenState extends State<AddExercicioScreen> {
     }
 
     Navigator.pop(context, {'nome': nome, 'detalhes': detalhes});
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Exercício adicionado com sucesso!')),
-    );
+  
   }
 
   @override

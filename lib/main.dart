@@ -2,18 +2,25 @@ import 'package:fitfocus_app/screens/home_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:fitfocus_app/main.dart';
 
-void main() {
-  runApp(const MyApp());
+import 'package:firebase_core/firebase_core.dart';
+import 'firebase_options.dart';
+
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+ // Inicializa o Firebase com as opções da plataforma atual
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform);
+
+  runApp(const FitFocusApp());
 }
 
-class MyApp extends StatefulWidget{
-  const MyApp({super.key});
-
+class FitFocusApp extends StatefulWidget{
+  const FitFocusApp({super.key});
   @override
-  State<MyApp> createState() => _MyAppState();
+  State<FitFocusApp> createState() => _FitFocusAppState();
 }
 
- class _MyAppState extends State<MyApp> {
+ class _FitFocusAppState extends State<FitFocusApp> {
     ThemeMode modoAtual = ThemeMode.system;
 
      void alterarTema(ThemeMode novoModo){
@@ -31,8 +38,9 @@ class MyApp extends StatefulWidget{
 // tema claro
    theme: ThemeData(
      colorScheme: ColorScheme.fromSeed(seedColor:Colors.deepOrange),
-     brightness: Brightness.light
+     brightness: Brightness.light,
      ),
+    
 
 // tema escuro
 darkTheme: ThemeData(

@@ -113,22 +113,27 @@ class _HomeScreenState extends State<HomeScreen> {
               },
             ),
             
-      floatingActionButton: FloatingActionButton(
+            floatingActionButton: FloatingActionButton(
         backgroundColor: Colors.orange,
         onPressed: () async {
-          final novoExercicio = await Navigator.push(
+          final novoExercicio = await Navigator.push<Map<String, String>>(
             context,
             MaterialPageRoute(builder: (context) => const AddExercicioScreen()),
           );
 
-          if (novoExercicio != null) {
+          if (novoExercicio != null && mounted) {
             setState(() {
               _exercicios.add(novoExercicio);
             });
+
+            // ADICIONE ESTE BLOCO AQUI:
+            ScaffoldMessenger.of(context).showSnackBar(
+              const SnackBar(content: Text('Exercício adicionado com sucesso!')),
+            );
           }
         },
         child: const Icon(Icons.add, color: Colors.white),
       ),
     );
-  }
+  }   
 }
